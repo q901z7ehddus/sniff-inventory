@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>스니프 재고 관리</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; padding: 20px; }
+        table { width: 100%; max-width: 650px; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: #f4f4f4; }
+        .low-stock { color: red; font-weight: bold; }
+
+        /* 버튼을 예쁘게 꾸며주는 마법 */
+        .btn { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; color: white; font-weight: bold;}
+        .btn-plus { background-color: #4CAF50; } /* 초록색 */
+        .btn-minus { background-color: #f44336; } /* 빨간색 */
+    </style>
+</head>
+<body>
+<h2>☕ 스니프 카페 재고 현황</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>메뉴명</th>
+        <th>카테고리</th>
+        <th>현재 재고</th>
+        <th>관리</th> </tr>
+    </thead>
+    <tbody>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.name}">소금빵</td>
+        <td th:text="${product.category}">베이커리</td>
+        <td th:text="${product.currentQuantity}"
+            th:classappend="${product.currentQuantity < 5} ? 'low-stock' : ''">15</td>
+
+        <td>
+            <form th:action="@{/products/{id}/increase(id=${product.id})}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-plus">➕ 1개 추가</button>
+            </form>
+
+            <form th:action="@{/products/{id}/decrease(id=${product.id})}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-minus">➖ 1개 판매</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<script th:if="${errorMessage != null}">
+    // 웹 브라우저의 기본 경고창을 띄우는 자바스크립트 코드입니다.
+    alert('[[${errorMessage}]]');
+</script>
+</body>
+</html>
