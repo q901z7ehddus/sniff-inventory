@@ -28,7 +28,7 @@ public class ProductServiceTest {
                 .build();
         Product product = productRepository.save(madeleine);
 
-        productService.decreaseProductStock(product.getId(), 3);
+        productService.decreaseProductStock(product.getId(), 3, null);
 
         Product updatedProduct = productRepository.findById(product.getId()).get();
         assertThat(updatedProduct.getCurrentQuantity()).isEqualTo(7);
@@ -47,7 +47,7 @@ public class ProductServiceTest {
 
         // 2 & 3. 실행 및 검증: 5개밖에 없는데 10개를 차감하려고 시도하면, IllegalArgumentException 에러가 터져야 정상입니다!
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-            productService.decreaseProductStock(savedProduct.getId(), 10);
+            productService.decreaseProductStock(savedProduct.getId(), 10, null);
         });
 
         System.out.println("발생한 에러 메시지: " + exception.getMessage());
